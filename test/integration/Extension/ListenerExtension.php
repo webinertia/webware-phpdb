@@ -37,15 +37,21 @@ final class ListenerExtension implements Extension
     {
         $loaders = [];
 
-        if (getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL')) {
+        if (getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL',
+        )) {
             $loaders[] = new MysqlFixtureLoader();
         }
 
-        if (getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL')) {
+        if (getenv(
+            name: 'TESTS_PHPDB_ADAPTER_PGSQL',
+        )) {
             $loaders[] = new PgsqlFixtureLoader();
         }
 
-        if (getenv(name: 'TESTS_PHPDB_ADAPTER_SQLITE')) {
+        if (getenv(
+            name: 'TESTS_PHPDB_ADAPTER_SQLITE',
+        )) {
             $loaders[] = new SqliteFixtureLoader();
         }
 

@@ -35,7 +35,9 @@ final class SessionPayload
     public static function decode(string $payload): array
     {
         /** @var mixed $data */
-        $data = unserialize(data: $payload);
+        $data = unserialize(
+            data: $payload,
+        );
 
         /** @var array<string, mixed> */
         return is_array($data) ? $data : [];
@@ -46,6 +48,8 @@ final class SessionPayload
      */
     public static function encode(array $data): string
     {
-        return serialize(value: $data);
+        return serialize(
+            value: $data,
+        );
     }
 }

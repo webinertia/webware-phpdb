@@ -151,7 +151,9 @@ final class DbSessionHandlerTest extends MysqlSessionTestCase
     #[Test]
     public function writeExpiresTheSessionAfterTheConfiguredLifetime(): void
     {
-        $lifetime = (int) ini_get(option: 'session.gc_maxlifetime');
+        $lifetime = (int) ini_get(
+            option: 'session.gc_maxlifetime',
+        );
 
         $before = time();
         new DbSessionHandler($this->adapter)->write('abc', 'data');

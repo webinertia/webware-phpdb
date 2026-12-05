@@ -31,7 +31,9 @@ final class SqliteDsn
         return str_replace(
             search : ':TMP:',
             replace: sys_get_temp_dir(),
-            subject: (string) getenv(name: 'TESTS_PHPDB_ADAPTER_SQLITE_DSN'),
+            subject: (string) getenv(
+                name: 'TESTS_PHPDB_ADAPTER_SQLITE_DSN',
+            ),
         );
     }
 }

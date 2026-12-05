@@ -133,7 +133,9 @@ final class PhpDbSessionPersistence implements InitializePersistenceIdInterface,
             ->select()
             ->columns(['payload'])
             ->where(['id' => $id]);
-        $select->where->greaterThan('expires_at', date(format: self::TIMESTAMP_FORMAT));
+        $select->where->greaterThan('expires_at', date(
+            format: self::TIMESTAMP_FORMAT,
+        ));
 
         /** @var mixed $row */
         $row = $this->sql->prepareStatementForSqlObject($select)->execute()?->current();
@@ -144,7 +146,12 @@ final class PhpDbSessionPersistence implements InitializePersistenceIdInterface,
             return new Session([], $id);
         }
 
-        return new Session(SessionPayload::decode(payload: (string) ($row['payload'] ?? '')), $id);
+        return new Session(
+            SessionPayload::decode(
+                payload: (string) ($row['payload'] ?? ''),
+            ),
+            $id,
+        );
     }
 
     /**
@@ -187,12 +194,18 @@ final class PhpDbSessionPersistence implements InitializePersistenceIdInterface,
             format   : self::TIMESTAMP_FORMAT,
             timestamp: time() + $ttl,
         );
-        $now     = date(format: self::TIMESTAMP_FORMAT);
-        $payload = SessionPayload::encode(data: $session->toArray());
+        $now = date(
+            format: self::TIMESTAMP_FORMAT,
+        );
+        $payload = SessionPayload::encode(
+            data: $session->toArray(),
+        );
 
         $this->sql
             ->prepareStatementForSqlObject(
-                new Insert(table: SessionTable::Session->value)->values([
+                new Insert(
+                    table: SessionTable::Session->value,
+                )->values([
                     'id'          => $id,
                     'payload'     => $payload,
                     'expires_at'  => $expiresAt,
@@ -221,7 +234,9 @@ final class PhpDbSessionPersistence implements InitializePersistenceIdInterface,
      */
     private function generateId(): string
     {
-        return bin2hex(random_bytes(length: 16));
+        return bin2hex(random_bytes(
+            length: 16,
+        ));
     }
 
     // getId() is on SessionIdentifierAwareInterface in 1.x and moves to SessionInterface in 2.0.

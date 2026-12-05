@@ -36,12 +36,18 @@ class MysqlSessionTestCase extends TestCase
 
     protected function countRows(): int
     {
-        return (int) $this->pdo->query(query: 'SELECT COUNT(*) FROM `session`')?->fetchColumn();
+        return (int) $this->pdo
+            ->query(
+                query: 'SELECT COUNT(*) FROM `session`',
+            )
+            ?->fetchColumn();
     }
 
     protected function expiresAtOf(string $id): ?string
     {
-        $statement = $this->pdo->prepare(query: 'SELECT expires_at FROM `session` WHERE id = ?');
+        $statement = $this->pdo->prepare(
+            query: 'SELECT expires_at FROM `session` WHERE id = ?',
+        );
         $statement->execute([$id]);
 
         $expiresAt = $statement->fetchColumn();
@@ -60,7 +66,9 @@ class MysqlSessionTestCase extends TestCase
 
     protected function payloadOf(string $id): ?string
     {
-        $statement = $this->pdo->prepare(query: 'SELECT payload FROM `session` WHERE id = ?');
+        $statement = $this->pdo->prepare(
+            query: 'SELECT payload FROM `session` WHERE id = ?',
+        );
         $statement->execute([$id]);
 
         $payload = $statement->fetchColumn();
@@ -71,15 +79,27 @@ class MysqlSessionTestCase extends TestCase
     #[Override]
     protected function setUp(): void
     {
-        if (! getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL')) {
+        if (! getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL',
+        )) {
             self::markTestSkipped('MySQL adapter is not configured.');
         }
 
-        $hostname = (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_HOSTNAME');
-        $port     = (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_PORT');
-        $username = (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_USERNAME');
-        $password = (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_PASSWORD');
-        $database = (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_DATABASE');
+        $hostname = (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL_HOSTNAME',
+        );
+        $port = (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL_PORT',
+        );
+        $username = (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL_USERNAME',
+        );
+        $password = (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL_PASSWORD',
+        );
+        $database = (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL_DATABASE',
+        );
 
         $this->adapter = AdapterFactory::create(
             adapterConfig     : [
@@ -111,6 +131,8 @@ class MysqlSessionTestCase extends TestCase
     #[Override]
     protected function tearDown(): void
     {
-        $this->pdo->exec(statement: 'DROP TABLE IF EXISTS `session`');
+        $this->pdo->exec(
+            statement: 'DROP TABLE IF EXISTS `session`',
+        );
     }
 }

@@ -38,7 +38,9 @@ final class SchemaFactoryIntegrationTest extends TestCase
     #[Group('integration-mysql')]
     public function itCreatesPrefixedTableOnMysql(): void
     {
-        if (! getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL')) {
+        if (! getenv(
+            name: 'TESTS_PHPDB_ADAPTER_MYSQL',
+        )) {
             self::markTestSkipped('MySQL adapter is not configured.');
         }
 
@@ -47,11 +49,21 @@ final class SchemaFactoryIntegrationTest extends TestCase
                 AdapterInterface::class => [
                     'driver'     => Mysql\Pdo\Driver::class,
                     'connection' => [
-                        'hostname' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_HOSTNAME'),
-                        'port'     => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_PORT'),
-                        'username' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_USERNAME'),
-                        'password' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_PASSWORD'),
-                        'database' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_MYSQL_DATABASE'),
+                        'hostname' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_MYSQL_HOSTNAME',
+                        ),
+                        'port'     => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_MYSQL_PORT',
+                        ),
+                        'username' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_MYSQL_USERNAME',
+                        ),
+                        'password' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_MYSQL_PASSWORD',
+                        ),
+                        'database' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_MYSQL_DATABASE',
+                        ),
                     ],
                 ],
                 SchemaInterface::class  => [
@@ -76,7 +88,9 @@ final class SchemaFactoryIntegrationTest extends TestCase
     #[Group('integration-pgsql')]
     public function itCreatesPrefixedTableOnPgsql(): void
     {
-        if (! getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL')) {
+        if (! getenv(
+            name: 'TESTS_PHPDB_ADAPTER_PGSQL',
+        )) {
             self::markTestSkipped('PostgreSQL adapter is not configured.');
         }
 
@@ -85,11 +99,21 @@ final class SchemaFactoryIntegrationTest extends TestCase
                 AdapterInterface::class => [
                     'driver'     => Pgsql\Pdo\Driver::class,
                     'connection' => [
-                        'hostname' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_HOSTNAME'),
-                        'port'     => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_PORT'),
-                        'username' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_USERNAME'),
-                        'password' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_PASSWORD'),
-                        'database' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_DATABASE'),
+                        'hostname' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_PGSQL_HOSTNAME',
+                        ),
+                        'port'     => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_PGSQL_PORT',
+                        ),
+                        'username' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_PGSQL_USERNAME',
+                        ),
+                        'password' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_PGSQL_PASSWORD',
+                        ),
+                        'database' => (string) getenv(
+                            name: 'TESTS_PHPDB_ADAPTER_PGSQL_DATABASE',
+                        ),
                     ],
                 ],
                 SchemaInterface::class  => [
@@ -114,7 +138,9 @@ final class SchemaFactoryIntegrationTest extends TestCase
     #[Group('integration-sqlite')]
     public function itCreatesPrefixedTableOnSqlite(): void
     {
-        if (! getenv(name: 'TESTS_PHPDB_ADAPTER_SQLITE')) {
+        if (! getenv(
+            name: 'TESTS_PHPDB_ADAPTER_SQLITE',
+        )) {
             self::markTestSkipped('SQLite adapter is not configured.');
         }
 
@@ -153,27 +179,37 @@ final class SchemaFactoryIntegrationTest extends TestCase
         self::assertSame('ww_session', $identifier->getTable());
         self::assertSame($schema, $identifier->getSchema());
 
-        $createTable = new CreateTable(table: $identifier);
+        $createTable = new CreateTable(
+            table: $identifier,
+        );
         $createTable->addColumn(new Column\Integer(
             name    : 'id',
             nullable: false,
         ));
 
         $adapter->executeQuery(
-            sql: $createTable->getSqlString(adapterPlatform: $adapter->getPlatform()),
+            sql: $createTable->getSqlString(
+                adapterPlatform: $adapter->getPlatform(),
+            ),
         );
 
         $rows = [];
-        foreach ($adapter->executeQuery(sql: $catalogSql) as $row) {
+        foreach ($adapter->executeQuery(
+            sql: $catalogSql,
+        ) as $row) {
             $rows[] = $row;
         }
 
         self::assertCount(1, $rows);
 
-        $dropTable = new DropTable(table: $identifier);
+        $dropTable = new DropTable(
+            table: $identifier,
+        );
 
         $adapter->executeQuery(
-            sql: $dropTable->getSqlString(adapterPlatform: $adapter->getPlatform()),
+            sql: $dropTable->getSqlString(
+                adapterPlatform: $adapter->getPlatform(),
+            ),
         );
     }
 

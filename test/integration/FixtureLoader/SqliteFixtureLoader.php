@@ -15,8 +15,12 @@ final class SqliteFixtureLoader implements FixtureLoaderInterface
     {
         $path = SqliteDsn::path();
 
-        if (is_file(filename: $path)) {
-            unlink(filename: $path);
+        if (is_file(
+            filename: $path,
+        )) {
+            unlink(
+                filename: $path,
+            );
         }
     }
 
@@ -24,8 +28,12 @@ final class SqliteFixtureLoader implements FixtureLoaderInterface
     {
         $path = SqliteDsn::path();
 
-        if (is_file(filename: $path)) {
-            unlink(filename: $path);
+        if (is_file(
+            filename: $path,
+        )) {
+            unlink(
+                filename: $path,
+            );
         }
     }
 }

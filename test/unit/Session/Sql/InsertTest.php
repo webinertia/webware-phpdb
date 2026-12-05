@@ -24,7 +24,9 @@ final class InsertTest extends TestCase
         $connection = $this->createStub(ConnectionInterface::class);
         $driver->method('getConnection')->willReturn($connection);
 
-        $insert = new Insert(table: 'session')->values([
+        $insert = new Insert(
+            table: 'session',
+        )->values([
             'id'          => 'abc',
             'payload'     => 'data',
             'expires_at'  => '2026-01-01 00:00:00',

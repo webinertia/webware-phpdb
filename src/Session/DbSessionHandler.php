@@ -95,7 +95,9 @@ final class DbSessionHandler implements
     // @mago-expect lint:variable-name -- max_lifetime is mandated by SessionHandlerInterface::gc().
     public function gc(int $max_lifetime): int|false
     {
-        $cutoff = date(format: self::TIMESTAMP_FORMAT);
+        $cutoff = date(
+            format: self::TIMESTAMP_FORMAT,
+        );
 
         $delete = $this->sql->delete();
         $delete->where->lessThan('expires_at', $cutoff);
@@ -122,7 +124,9 @@ final class DbSessionHandler implements
             ->select()
             ->columns(['payload'])
             ->where(['id' => $id]);
-        $select->where->greaterThan('expires_at', date(format: self::TIMESTAMP_FORMAT));
+        $select->where->greaterThan('expires_at', date(
+            format: self::TIMESTAMP_FORMAT,
+        ));
 
         /** @var mixed $row */
         $row = $this->sql->prepareStatementForSqlObject($select)->execute()?->current();
@@ -163,16 +167,22 @@ final class DbSessionHandler implements
     #[Override]
     public function write(string $id, string $data): bool
     {
-        $maxLifetime = (int) ini_get(option: 'session.gc_maxlifetime');
-        $expiresAt   = date(
+        $maxLifetime = (int) ini_get(
+            option: 'session.gc_maxlifetime',
+        );
+        $expiresAt = date(
             format   : self::TIMESTAMP_FORMAT,
             timestamp: time() + $maxLifetime,
         );
-        $now = date(format: self::TIMESTAMP_FORMAT);
+        $now = date(
+            format: self::TIMESTAMP_FORMAT,
+        );
 
         $this->sql
             ->prepareStatementForSqlObject(
-                new Insert(table: SessionTable::Session->value)->values([
+                new Insert(
+                    table: SessionTable::Session->value,
+                )->values([
                     'id'          => $id,
                     'payload'     => $data,
                     'expires_at'  => $expiresAt,
