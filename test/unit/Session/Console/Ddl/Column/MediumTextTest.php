@@ -20,7 +20,9 @@ final class MediumTextTest extends TestCase
     #[Test]
     public function rendersAsMediumtext(): void
     {
-        $table = new CreateTable(table: 'probe');
+        $table = new CreateTable(
+            table: 'probe',
+        );
         $table->addColumn(new MediumText(
             name    : 'payload',
             nullable: false,

@@ -36,12 +36,16 @@ final class SessionSchema
 {
     public function dropTable(string $table): DropTable
     {
-        return new DropTable(table: $table)->ifExists();
+        return new DropTable(
+            table: $table,
+        )->ifExists();
     }
 
     public function sessionTable(string $table): CreateTable
     {
-        $createTable = new CreateTable(table: $table)->ifNotExists();
+        $createTable = new CreateTable(
+            table: $table,
+        )->ifNotExists();
 
         $createTable->addColumn(new Varchar(
             name    : 'id',
@@ -61,17 +65,27 @@ final class SessionSchema
             nullable: false,
         ));
 
-        $createTable->addConstraint(new PrimaryKey(columns: 'id'));
+        $createTable->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $createTable->addConstraint(new Index(
             columns: 'expires_at',
             name   : 'idx_expires_at',
         ));
 
-        $createTable->setOptions(options: [
-            'engine'          => new Literal(literal: 'InnoDB'),
-            'default charset' => new Literal(literal: 'utf8mb4'),
-            'collate'         => new Literal(literal: 'utf8mb4_0900_ai_ci'),
-        ]);
+        $createTable->setOptions(
+            options: [
+                'engine'          => new Literal(
+                    literal: 'InnoDB',
+                ),
+                'default charset' => new Literal(
+                    literal: 'utf8mb4',
+                ),
+                'collate'         => new Literal(
+                    literal: 'utf8mb4_0900_ai_ci',
+                ),
+            ],
+        );
 
         return $createTable;
     }

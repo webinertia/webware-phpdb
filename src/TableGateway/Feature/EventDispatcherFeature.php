@@ -73,7 +73,9 @@ final class EventDispatcherFeature extends AbstractFeature implements EventFeatu
      */
     public function postInitialize(): void
     {
-        $this->dispatch(name: static::EVENT_POST_INITIALIZE);
+        $this->dispatch(
+            name: static::EVENT_POST_INITIALIZE,
+        );
     }
 
     /**
@@ -146,7 +148,9 @@ final class EventDispatcherFeature extends AbstractFeature implements EventFeatu
      */
     public function preInitialize(): void
     {
-        $this->dispatch(name: static::EVENT_PRE_INITIALIZE);
+        $this->dispatch(
+            name: static::EVENT_PRE_INITIALIZE,
+        );
     }
 
     /**

@@ -77,11 +77,17 @@ final class PgsqlFixtureLoader implements FixtureLoaderInterface
             adapterConfig     : [
                 'driver'     => Pgsql\Pdo\Driver::class,
                 'connection' => [
-                    'hostname' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_HOSTNAME'),
-                    'port'     => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_PORT'),
+                    'hostname' => (string) getenv(
+                        name: 'TESTS_PHPDB_ADAPTER_PGSQL_HOSTNAME',
+                    ),
+                    'port'     => (string) getenv(
+                        name: 'TESTS_PHPDB_ADAPTER_PGSQL_PORT',
+                    ),
                     'dbname'   => self::MAINTENANCE_DATABASE,
                     'username' => $this->username(),
-                    'password' => (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_PASSWORD'),
+                    'password' => (string) getenv(
+                        name: 'TESTS_PHPDB_ADAPTER_PGSQL_PASSWORD',
+                    ),
                 ],
             ],
             driverDependencies: new Pgsql\ConfigProvider()->getDependencies(),
@@ -90,7 +96,9 @@ final class PgsqlFixtureLoader implements FixtureLoaderInterface
 
     private function database(): string
     {
-        return (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_DATABASE');
+        return (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_PGSQL_DATABASE',
+        );
     }
 
     private function exists(): bool
@@ -123,6 +131,8 @@ final class PgsqlFixtureLoader implements FixtureLoaderInterface
 
     private function username(): string
     {
-        return (string) getenv(name: 'TESTS_PHPDB_ADAPTER_PGSQL_USERNAME');
+        return (string) getenv(
+            name: 'TESTS_PHPDB_ADAPTER_PGSQL_USERNAME',
+        );
     }
 }

@@ -38,7 +38,9 @@ final readonly class IniDefaults
 
     public static function fromPhpIni(): self
     {
-        return new self(reader: ini_get(...));
+        return new self(
+            reader: ini_get(...),
+        );
     }
 
     /**
@@ -86,8 +88,12 @@ final readonly class IniDefaults
                 name   : 'session.cookie_domain',
                 default: '',
             ),
-            'cookie_secure'   => $this->bool(name: 'session.cookie_secure'),
-            'cookie_httponly' => $this->bool(name: 'session.cookie_httponly'),
+            'cookie_secure'   => $this->bool(
+                name: 'session.cookie_secure',
+            ),
+            'cookie_httponly' => $this->bool(
+                name: 'session.cookie_httponly',
+            ),
             'cookie_samesite' => $this->string(
                 name   : 'session.cookie_samesite',
                 default: '',

@@ -54,6 +54,8 @@ final class PhpDbSessionPersistenceTest extends TestCase
 
     private function persistence(): PhpDbSessionPersistence
     {
-        return new PhpDbSessionPersistence(adapter: $this->createStub(AdapterInterface::class));
+        return new PhpDbSessionPersistence(
+            adapter: $this->createStub(AdapterInterface::class),
+        );
     }
 }

@@ -28,18 +28,22 @@ final class IniDefaultsTest extends TestCase
     #[Test]
     public function settingsFallBackWhenIniValuesAreEmpty(): void
     {
-        $defaults = new IniDefaults(reader: $this->reader(values: [
-            'session.gc_maxlifetime'  => '0',
-            'session.cache_limiter'   => '',
-            'session.cache_expire'    => '0',
-            'session.name'            => '',
-            'session.cookie_lifetime' => '0',
-            'session.cookie_path'     => '',
-            'session.cookie_domain'   => '',
-            'session.cookie_secure'   => '0',
-            'session.cookie_httponly' => '0',
-            'session.cookie_samesite' => '',
-        ]));
+        $defaults = new IniDefaults(
+            reader: $this->reader(
+                values: [
+                    'session.gc_maxlifetime'  => '0',
+                    'session.cache_limiter'   => '',
+                    'session.cache_expire'    => '0',
+                    'session.name'            => '',
+                    'session.cookie_lifetime' => '0',
+                    'session.cookie_path'     => '',
+                    'session.cookie_domain'   => '',
+                    'session.cookie_secure'   => '0',
+                    'session.cookie_httponly' => '0',
+                    'session.cookie_samesite' => '',
+                ],
+            ),
+        );
 
         self::assertSame(
             [
@@ -61,7 +65,11 @@ final class IniDefaultsTest extends TestCase
     #[Test]
     public function settingsFallBackWhenIniValuesAreUnset(): void
     {
-        $settings = new IniDefaults(reader: $this->reader(values: []))->settings();
+        $settings = new IniDefaults(
+            reader: $this->reader(
+                values: [],
+            ),
+        )->settings();
 
         self::assertSame(1440, $settings['gc_maxlifetime']);
         self::assertSame('PHPSESSID', $settings['name']);
@@ -71,18 +79,22 @@ final class IniDefaultsTest extends TestCase
     #[Test]
     public function settingsReadEachIniValue(): void
     {
-        $defaults = new IniDefaults(reader: $this->reader(values: [
-            'session.gc_maxlifetime'  => '600',
-            'session.cache_limiter'   => 'private',
-            'session.cache_expire'    => '30',
-            'session.name'            => 'WEBWARE',
-            'session.cookie_lifetime' => '120',
-            'session.cookie_path'     => '/app',
-            'session.cookie_domain'   => 'example.test',
-            'session.cookie_secure'   => '1',
-            'session.cookie_httponly' => '1',
-            'session.cookie_samesite' => 'Strict',
-        ]));
+        $defaults = new IniDefaults(
+            reader: $this->reader(
+                values: [
+                    'session.gc_maxlifetime'  => '600',
+                    'session.cache_limiter'   => 'private',
+                    'session.cache_expire'    => '30',
+                    'session.name'            => 'WEBWARE',
+                    'session.cookie_lifetime' => '120',
+                    'session.cookie_path'     => '/app',
+                    'session.cookie_domain'   => 'example.test',
+                    'session.cookie_secure'   => '1',
+                    'session.cookie_httponly' => '1',
+                    'session.cookie_samesite' => 'Strict',
+                ],
+            ),
+        );
 
         self::assertSame(
             [

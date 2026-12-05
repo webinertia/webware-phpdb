@@ -74,7 +74,9 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
             offset: 10,
             length: 32,
         );
-        self::assertSame(['user' => 'joey'], SessionPayload::decode(payload: (string) $this->payloadOf($id)));
+        self::assertSame(['user' => 'joey'], SessionPayload::decode(
+            payload: (string) $this->payloadOf($id),
+        ));
         self::assertSame(1, $this->countRows());
     }
 
@@ -83,14 +85,18 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
     {
         $this->insertRow(
             id       : 'stale-id',
-            payload  : serialize(value: ['user' => 'joey']),
+            payload  : serialize(
+                value: ['user' => 'joey'],
+            ),
             expiresAt: date(
                 format   : 'Y-m-d H:i:s',
                 timestamp: time() - 60,
             ),
         );
 
-        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(value: 'stale-id'));
+        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(
+            value: 'stale-id',
+        ));
 
         self::assertSame([], $session->toArray());
         self::assertSame('stale-id', $this->idOf($session));
@@ -101,14 +107,18 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
     {
         $this->insertRow(
             id       : 'odd-id',
-            payload  : serialize(value: 'not an array'),
+            payload  : serialize(
+                value: 'not an array',
+            ),
             expiresAt: date(
                 format   : 'Y-m-d H:i:s',
                 timestamp: time() + 600,
             ),
         );
 
-        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(value: 'odd-id'));
+        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(
+            value: 'odd-id',
+        ));
 
         self::assertSame([], $session->toArray());
     }
@@ -119,14 +129,18 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
         $persistence = $this->persistence();
         $this->insertRow(
             id       : 'old-id',
-            payload  : serialize(value: ['user' => 'joey']),
+            payload  : serialize(
+                value: ['user' => 'joey'],
+            ),
             expiresAt: date(
                 format   : 'Y-m-d H:i:s',
                 timestamp: time() + 600,
             ),
         );
 
-        $session  = $persistence->initializeSessionFromRequest($this->requestWithCookie(value: 'old-id'));
+        $session = $persistence->initializeSessionFromRequest($this->requestWithCookie(
+            value: 'old-id',
+        ));
         $response = $persistence->persistSession($session->regenerate(), new Response());
 
         self::assertNull($this->payloadOf('old-id'));
@@ -146,8 +160,10 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
     #[Test]
     public function aSessionThatAsksForALifetimeIsKeptForThatLong(): void
     {
-        $persistence = $this->persistence(config: ['gc_maxlifetime' => 900]);
-        $session     = $persistence->initializeSessionFromRequest(new ServerRequest());
+        $persistence = $this->persistence(
+            config: ['gc_maxlifetime' => 900],
+        );
+        $session = $persistence->initializeSessionFromRequest(new ServerRequest());
         $session->set('user', 'joey');
         $session->persistSessionFor(300);
 
@@ -177,14 +193,18 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
     {
         $this->insertRow(
             id       : 'known-id',
-            payload  : serialize(value: ['user' => 'joey']),
+            payload  : serialize(
+                value: ['user' => 'joey'],
+            ),
             expiresAt: date(
                 format   : 'Y-m-d H:i:s',
                 timestamp: time() + 600,
             ),
         );
 
-        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(value: 'known-id'));
+        $session = $this->persistence()->initializeSessionFromRequest($this->requestWithCookie(
+            value: 'known-id',
+        ));
 
         self::assertSame(['user' => 'joey'], $session->toArray());
         self::assertSame('known-id', $this->idOf($session));
@@ -196,29 +216,37 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
         $persistence = $this->persistence();
         $this->insertRow(
             id       : 'known-id',
-            payload  : serialize(value: ['user' => 'joey']),
+            payload  : serialize(
+                value: ['user' => 'joey'],
+            ),
             expiresAt: date(
                 format   : 'Y-m-d H:i:s',
                 timestamp: time() + 600,
             ),
         );
 
-        $session = $persistence->initializeSessionFromRequest($this->requestWithCookie(value: 'known-id'));
+        $session = $persistence->initializeSessionFromRequest($this->requestWithCookie(
+            value: 'known-id',
+        ));
         $session->set('theme', 'dark');
         $persistence->persistSession($session, new Response());
 
         self::assertSame(1, $this->countRows());
         self::assertSame(
             ['user' => 'joey', 'theme' => 'dark'],
-            SessionPayload::decode(payload: (string) $this->payloadOf('known-id')),
+            SessionPayload::decode(
+                payload: (string) $this->payloadOf('known-id'),
+            ),
         );
     }
 
     #[Test]
     public function theConfiguredCookieNameIsUsedToReadAndWriteTheCookie(): void
     {
-        $persistence = $this->persistence(config: ['name' => 'WEBWARE']);
-        $session     = $persistence->initializeSessionFromRequest(new ServerRequest());
+        $persistence = $this->persistence(
+            config: ['name' => 'WEBWARE'],
+        );
+        $session = $persistence->initializeSessionFromRequest(new ServerRequest());
         $session->set('user', 'joey');
 
         $response = $persistence->persistSession($session, new Response());
@@ -242,8 +270,10 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
     #[Test]
     public function theSessionIsKeptForTheConfiguredLifetime(): void
     {
-        $persistence = $this->persistence(config: ['gc_maxlifetime' => 900]);
-        $session     = $persistence->initializeSessionFromRequest(new ServerRequest());
+        $persistence = $this->persistence(
+            config: ['gc_maxlifetime' => 900],
+        );
+        $session = $persistence->initializeSessionFromRequest(new ServerRequest());
         $session->set('user', 'joey');
 
         $before = time();
@@ -265,7 +295,11 @@ final class PhpDbSessionPersistenceTest extends MysqlSessionTestCase
 
     private function onlyExpiry(): ?string
     {
-        $id = $this->pdo->query(query: 'SELECT id FROM `session`')?->fetchColumn();
+        $id = $this->pdo
+            ->query(
+                query: 'SELECT id FROM `session`',
+            )
+            ?->fetchColumn();
 
         return $this->expiresAtOf((string) $id);
     }

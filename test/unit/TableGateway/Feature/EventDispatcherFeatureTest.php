@@ -91,7 +91,9 @@ final class EventDispatcherFeatureTest extends TestCase
 
         self::assertSame(
             $dispatcher,
-            new EventDispatcherFeature(eventDispatcher: $dispatcher)->getEventDispatcher(),
+            new EventDispatcherFeature(
+                eventDispatcher: $dispatcher,
+            )->getEventDispatcher(),
         );
     }
 
@@ -158,7 +160,9 @@ final class EventDispatcherFeatureTest extends TestCase
                 },
             );
 
-        $feature = new EventDispatcherFeature(eventDispatcher: $dispatcher);
+        $feature = new EventDispatcherFeature(
+            eventDispatcher: $dispatcher,
+        );
         $feature->setTableGateway($gateway);
 
         return $feature;
